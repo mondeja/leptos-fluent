@@ -18,7 +18,7 @@ jobs:
     name: Check toolchain is stable
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Check toolchain
         run: |
           channel="$(grep channel -i rust-toolchain.toml | cut -d '"' -f2)"
@@ -35,13 +35,13 @@ jobs:
       matrix:
         job: [lint, check-all-features, build-all-features]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Setup Rust
         uses: actions-rust-lang/setup-rust-toolchain@v1
         with:
           components: clippy,rustfmt
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install dependencies
@@ -54,7 +54,7 @@ jobs:
       #    sudo apt-get install -y libgtk-4-dev
       - name: Lint
         if: matrix.job == 'lint'
-        uses: nick-fields/retry@v3
+        uses: nick-fields/retry@v4
         with:
           timeout_minutes: 25
           max_attempts: 3
@@ -78,9 +78,9 @@ jobs:
     name: Check URLs
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Restore lychee cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .lycheecache
           key: cache-lychee-${{ github.sha }}
@@ -94,7 +94,7 @@ jobs:
     name: Check for unused dependencies
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Setup Rust
         uses: actions-rust-lang/setup-rust-toolchain@v1
       - name: Install cargo-machete
@@ -109,7 +109,7 @@ jobs:
     needs: check-toolchain-is-stable
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Setup Rust
         uses: actions-rust-lang/setup-rust-toolchain@v1
       - name: Install mdbook and plugins
@@ -142,7 +142,7 @@ jobs:
           - runs-on: macos-latest
             toolchain: nightly
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Change toolchain to nightly
         if: matrix.toolchain == 'nightly'
         uses: ./.github/actions/set-toolchain
@@ -185,7 +185,7 @@ jobs:
           - runs-on: windows-latest
             browser: chrome
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Setup Rust
         uses: actions-rust-lang/setup-rust-toolchain@v1
         with:
@@ -197,7 +197,7 @@ jobs:
       - name: Install wasm-pack-test-all
         run: cargo install --force wasm-pack-test-all
       - name: Run end to end tests
-        uses: nick-fields/retry@v3
+        uses: nick-fields/retry@v4
         with:
           timeout_minutes: 25
           max_attempts: 3
@@ -225,7 +225,7 @@ jobs:
               - "initial_language_from_accept_language_header_actix"
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Install cargo binstall
         uses: cargo-bins/cargo-binstall@main
         env:
@@ -285,7 +285,7 @@ jobs:
             toolchain: nightly
             runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Set nightly toolchain
         if: matrix.toolchain == 'nightly'
         uses: ./.github/actions/set-toolchain
@@ -318,7 +318,7 @@ jobs:
           echo "features=$FEATURES" >> $GITHUB_OUTPUT
       - name: Build with trunk
         if: startsWith(matrix.example, 'csr')
-        uses: nick-fields/retry@v3
+        uses: nick-fields/retry@v4
         with:
           timeout_minutes: 20
           max_attempts: 3
@@ -353,7 +353,7 @@ jobs:
     name: Report type sizes
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Set nightly toolchain
         uses: ./.github/actions/set-toolchain
         with:
@@ -373,7 +373,7 @@ jobs:
           cargo +nightly rustc -- -Zprint-type-sizes > ../leptos-fluent-macros-type-sizes.log
           cat ../leptos-fluent-macros-type-sizes.log
       - name: Upload type sizes
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: type-sizes
           path: |
@@ -395,7 +395,7 @@ jobs:
     name: Test leptos-fluent-macros release
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Setup Rust
         uses: actions-rust-lang/setup-rust-toolchain@v1
       - name: Publish (dry run)
@@ -418,7 +418,7 @@ jobs:
     name: Test leptos-fluent release
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Get project version
         id: get-version
         uses: mondeja/get-current-crate-version@main
@@ -446,7 +446,7 @@ jobs:
       - test-release-leptos-fluent
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Setup Rust
         uses: actions-rust-lang/setup-rust-toolchain@v1
       - name: Publish
@@ -461,7 +461,7 @@ jobs:
       - release-leptos-fluent-macros
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Setup Rust
         uses: actions-rust-lang/setup-rust-toolchain@v1
       - name: Get project version
@@ -489,14 +489,14 @@ jobs:
       contents: write
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Get tag metadata
         id: tag
         run: |
           TAG_TITLE=${GITHUB_REF#refs/*/}
           echo "title=$TAG_TITLE" >> $GITHUB_OUTPUT
       - name: Create release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
@@ -518,7 +518,7 @@ jobs:
       - build-book
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Setup Rust
         uses: actions-rust-lang/setup-rust-toolchain@v1
       - name: Get project version
@@ -542,21 +542,21 @@ jobs:
           mdbook build
       - name: Deploy book (next)
         if: github.ref == 'refs/heads/master'
-        uses: peaceiris/actions-gh-pages@v3
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./book/dist
           destination_dir: next
       - name: Deploy book (latest)
         if: startsWith(github.ref, 'refs/tags/')
-        uses: peaceiris/actions-gh-pages@v3
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./book/dist
           destination_dir: latest
       - name: Deploy book (v${{ steps.get-version.outputs.version }})
         if: startsWith(github.ref, 'refs/tags/')
-        uses: peaceiris/actions-gh-pages@v3
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./book/dist

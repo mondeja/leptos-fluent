@@ -9,6 +9,6 @@ repository.workspace = true
 homepage.workspace = true
 keywords.workspace = true
 
-[dependencies]
+[dev-dependencies]
 toml = "0.8"
 walkdir = ">=2"

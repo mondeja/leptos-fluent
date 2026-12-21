@@ -287,7 +287,7 @@ pub(crate) fn read_locales_folder(
                     "Couldn't find language name for code \"{}\". Provide it",
                     " from a languages file (see `languages` parameter).",
                 ),
-                &lang_code,
+                lang_code,
             ));
             continue;
         }
