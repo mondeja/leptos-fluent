@@ -63,18 +63,18 @@ repos:
         name: cargo-readme-workspace
         args:
           - --project-root=leptos-fluent
-          - --output=../README.md
-          - --template=../README.tpl
+          - --output=README.md
+          - --template=README.tpl
       - id: cargo-readme
         alias: cargo-readme-leptos-fluent
         name: cargo-readme-leptos-fluent
         args:
           - --project-root=leptos-fluent
-          - --output=README.md
-          - --template=../README.tpl
+          - --output=leptos-fluent/README.md
+          - --template=README.tpl
       - id: cargo-readme
         alias: cargo-readme-leptos-fluent-macros
         name: cargo-readme-leptos-fluent-macros
         args:
           - --project-root=leptos-fluent-macros
-          - --output=README.md
+          - --output=leptos-fluent-macros/README.md
