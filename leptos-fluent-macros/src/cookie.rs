@@ -8,16 +8,12 @@ pub(crate) fn validate_cookie_attrs(cookie_attrs: &str) -> Vec<String> {
         if attr.is_empty() {
             continue;
         }
-        let key;
-        let value;
-        if attr.contains('=') {
+        let (key, value) = if attr.contains('=') {
             let attr = attr.split('=').collect::<Vec<_>>();
-            key = attr[0];
-            value = attr[1];
+            (attr[0], attr[1])
         } else {
-            key = attr;
-            value = "";
-        }
+            (attr, "")
+        };
 
         match key.to_ascii_lowercase().as_str() {
             "samesite" => {

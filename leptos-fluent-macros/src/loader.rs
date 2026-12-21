@@ -43,7 +43,7 @@ fn parse_litstr_or_expr_param(
                     " Expected literal string or valid expression.",
                     " Found a literal boolean `{}`.",
                 ),
-                param_name, &value,
+                param_name, value,
             ),
         ));
     }
@@ -699,7 +699,7 @@ impl Parse for I18nLoader {
                                     " (`leptos_fluent! { ... }`)."
                                 ).to_string()
                             } else {
-                                format!("\n{}", &input.to_string())
+                                format!("\n{input}")
                             }
                         ),
                     ));
@@ -723,9 +723,8 @@ impl Parse for I18nLoader {
                         .iter()
                         .take(new_expr_stream.len() - 1)
                         .cloned();
-                    let stream = proc_macro2::TokenStream::from_iter(
-                        except_last.into_iter(),
-                    );
+                    let stream =
+                        proc_macro2::TokenStream::from_iter(except_last);
                     exprpath = Some(stream.to_string());
                     exprpath_token_stream = Some(stream);
                 } else {
@@ -1990,9 +1989,7 @@ impl Parse for I18nLoader {
                 return Err(syn::Error::new(
                     default_language.span(),
                     format!(
-                        "Default language '{}' not found in defined languages: {:?}",
-                        value,
-                        &lang_codes,
+                        "Default language '{value}' not found in defined languages: {lang_codes:?}",
                     ),
                 ));
             }
